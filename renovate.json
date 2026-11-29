@@ -16,6 +16,30 @@
       ],
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Node que instala frontend-maven-plugin.",
+      "managerFilePatterns": [
+        "pom.xml"
+      ],
+      "matchStrings": [
+        "<frontend\\.node\\.version>v(?<currentValue>[^<]+)</frontend\\.node\\.version>"
+      ],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version"
+    },
+    {
+      "customType": "regex",
+      "description": "npm que instala frontend-maven-plugin.",
+      "managerFilePatterns": [
+        "pom.xml"
+      ],
+      "matchStrings": [
+        "<frontend\\.npm\\.version>(?<currentValue>[^<]+)</frontend\\.npm\\.version>"
+      ],
+      "depNameTemplate": "npm",
+      "datasourceTemplate": "npm"
     }
   ],
   "packageRules": [
@@ -30,6 +54,13 @@
         "org.springframework.boot:**"
       ],
       "groupName": "spring-boot"
+    },
+    {
+      "description": "TypeScript queda en 6.0.x: Angular 22.3 exige typescript >=6.0 <6.1. Subir junto con la version de Angular que soporte TypeScript 7.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.1"
     },
     {
       "description": "Los artefactos propios (plataforma) viven en GitHub Packages privado, no en Maven Central: Renovate no debe buscarlos (daba 429 y fallos de consulta). Se versionan con release.py en el ecosistema.",
